@@ -1,259 +1,214 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按月浏览 Vibe Coding 游戏精选日报。">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>日报归档 · Vibe Coding 游戏合集</title>
-  <link rel="stylesheet" href="../assets/style.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按月浏览 Vibe Coding 游戏精选日报。">
+<meta name="theme-color" content="#fffbee">
+<title>日报归档 · Vibe Arcade · Vibe Coding 游戏合集</title>
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script src="../assets/search.js?v=2" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Vibe Coding</a>
-      <nav class="primary-nav" aria-label="主导航">
-        <a href="../index.html">游戏合集</a>
-        <a href="../daily/index.html" aria-current="page">日报归档</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="shell">
-
-    <header class="page-heading">
-      <h1>日报归档</h1>
-      <p>按月浏览 54 期日报，查看当期推荐、试玩记录和证据。</p>
-    </header>
-    <nav class="recent-issues" aria-label="最近七期日报">
-      <span>最近七期</span>
-      <div class="issue-tabs"><a href="2026-12-29/index.html"><time datetime="2026-12-29">2026-12-29</time></a><a href="2026-12-28/index.html"><time datetime="2026-12-28">2026-12-28</time></a><a href="2026-12-27/index.html"><time datetime="2026-12-27">2026-12-27</time></a><a href="2026-12-26/index.html"><time datetime="2026-12-26">2026-12-26</time></a><a href="2026-12-25/index.html"><time datetime="2026-12-25">2026-12-25</time></a><a href="2026-12-24/index.html"><time datetime="2026-12-24">2026-12-24</time></a><a href="2026-12-23/index.html"><time datetime="2026-12-23">2026-12-23</time></a></div>
+<body class="archive" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6ZM6 11h4M8 9v4m7-1h.1m2.5-2h.1"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h16v14q0 2-2 2H4q-2 0-2-2V8h3m0-4v14q0 2-1 2M9 8h4v4H9zm7 0h2m-2 4h2m-9 4h9"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.4C-1 6.7 6.3 0 12 6.6 17.7 0 25 6.7 20.5 12.4Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10.5a6.8 6.8 0 1 0-13.6 0 6.8 6.8 0 0 0 13.6 0M16 16l5 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 7h.4M16.7 7h.4m-5.3 5h.4M7 17h.4m9.3 0h.4"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 4h18v5H3zm2 5v11h14V9m-9 4h4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol></svg>
+<a class="skip" href="#main-content">跳到主要内容</a>
+<header class="masthead">
+  <div class="shell topbar">
+    <a class="brand" href="../index.html"><img width="46" height="36" src="../assets/icon.svg" alt="">Vibe Arcade</a>
+    <nav aria-label="主导航">
+      <a id="hall" href="../index.html"><svg class="icon i-pad" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pad"/></svg>游戏大厅</a>
+      <a href="../daily/index.html" aria-current="page"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>日报归档</a>
+      <a id="saved" href="../index.html#favorites" data-js><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg>我的收藏<span id="saved-count"></span></a>
+      <details class="sites">
+        <summary><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg>更多游戏站<svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></summary>
+        <div>
+          <a class="" href="https://agentplugins.pro/ai-games/claude-opus-5-6/" target="_blank" rel="noopener noreferrer">Awesome Claude Opus 5.6 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://agentplugins.pro/ai-games/gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Awesome GPT-6.3 Astra <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://vibefin.github.io/awesome-opus-5.5-games/" target="_blank" rel="noopener noreferrer">Awesome Opus 5.5 Games <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://momozi1996.github.io/ai-games/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 中文游戏厅 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
     </nav>
-    <section class="archive-month" aria-labelledby="month-2026-12">
-          <div class="month-heading"><h2 id="month-2026-12">2026 年 12 月</h2><span>26 期</span></div>
-          <ul class="issue-list"><li><a href="2026-12-29/index.html">
-              <time datetime="2026-12-29">2026-12-29</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+    <div class="tools" data-js>
+      <label class="search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="game-search" type="search" aria-label="搜索游戏、玩法或模型" placeholder="搜索游戏、玩法、模型" autocomplete="off"><kbd>/</kbd></label>
+      <button id="theme" aria-label="切换深色模式" title="切换主题"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="shell" id="main-content">
+    <header class="banner"><span>VIBE ARCADE　/　DAILY</span>
+      <h1>日报归档</h1><p>已更新 54 期，按日期回看游戏精选和试玩记录。</p>
+    </header>
+    <nav class="months" aria-label="月份跳转"><a href="#m2026-12">2026-12</a><a href="#m2026-11">2026-11</a></nav>
+    <section class="month" id="m2026-12">
+          <h2>2026 年 12 月 <small>26 期</small></h2>
+          <ul><li><a href="2026-12-29/index.html">
+              <time datetime="2026-12-29"><strong>29</strong>周二</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-28/index.html">
-              <time datetime="2026-12-28">2026-12-28</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-28"><strong>28</strong>周一</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-27/index.html">
-              <time datetime="2026-12-27">2026-12-27</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-27"><strong>27</strong>周日</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-26/index.html">
-              <time datetime="2026-12-26">2026-12-26</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-26"><strong>26</strong>周六</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-25/index.html">
-              <time datetime="2026-12-25">2026-12-25</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-25"><strong>25</strong>周五</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-24/index.html">
-              <time datetime="2026-12-24">2026-12-24</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-24"><strong>24</strong>周四</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-23/index.html">
-              <time datetime="2026-12-23">2026-12-23</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 2 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-23"><strong>23</strong>周三</time>
+              <span>开源 10 款 · 在线 2 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-22/index.html">
-              <time datetime="2026-12-22">2026-12-22</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 0 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-22"><strong>22</strong>周二</time>
+              <span>开源 10 款 · 在线 0 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-21/index.html">
-              <time datetime="2026-12-21">2026-12-21</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-21"><strong>21</strong>周一</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-20/index.html">
-              <time datetime="2026-12-20">2026-12-20</time>
-              <span>A 组 0 款 <span aria-hidden="true">·</span> B 组 6 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-20"><strong>20</strong>周日</time>
+              <span>开源 0 款 · 在线 6 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-19/index.html">
-              <time datetime="2026-12-19">2026-12-19</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 5 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-19"><strong>19</strong>周六</time>
+              <span>开源 10 款 · 在线 5 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-18/index.html">
-              <time datetime="2026-12-18">2026-12-18</time>
-              <span>A 组 3 款 <span aria-hidden="true">·</span> B 组 3 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-18"><strong>18</strong>周五</time>
+              <span>开源 3 款 · 在线 3 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-17/index.html">
-              <time datetime="2026-12-17">2026-12-17</time>
-              <span>A 组 2 款 <span aria-hidden="true">·</span> B 组 4 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-17"><strong>17</strong>周四</time>
+              <span>开源 2 款 · 在线 4 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-16/index.html">
-              <time datetime="2026-12-16">2026-12-16</time>
-              <span>A 组 2 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-16"><strong>16</strong>周三</time>
+              <span>开源 2 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-15/index.html">
-              <time datetime="2026-12-15">2026-12-15</time>
-              <span>A 组 1 款 <span aria-hidden="true">·</span> B 组 2 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-15"><strong>15</strong>周二</time>
+              <span>开源 1 款 · 在线 2 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-14/index.html">
-              <time datetime="2026-12-14">2026-12-14</time>
-              <span>A 组 1 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-14"><strong>14</strong>周一</time>
+              <span>开源 1 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-13/index.html">
-              <time datetime="2026-12-13">2026-12-13</time>
-              <span>A 组 1 款 <span aria-hidden="true">·</span> B 组 4 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-13"><strong>13</strong>周日</time>
+              <span>开源 1 款 · 在线 4 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-12/index.html">
-              <time datetime="2026-12-12">2026-12-12</time>
-              <span>A 组 6 款 <span aria-hidden="true">·</span> B 组 5 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-12"><strong>12</strong>周六</time>
+              <span>开源 6 款 · 在线 5 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-08/index.html">
-              <time datetime="2026-12-08">2026-12-08</time>
-              <span>A 组 2 款 <span aria-hidden="true">·</span> B 组 2 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-08"><strong>08</strong>周二</time>
+              <span>开源 2 款 · 在线 2 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-07/index.html">
-              <time datetime="2026-12-07">2026-12-07</time>
-              <span>A 组 3 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-07"><strong>07</strong>周一</time>
+              <span>开源 3 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-06/index.html">
-              <time datetime="2026-12-06">2026-12-06</time>
-              <span>A 组 1 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-06"><strong>06</strong>周日</time>
+              <span>开源 1 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-05/index.html">
-              <time datetime="2026-12-05">2026-12-05</time>
-              <span>A 组 4 款 <span aria-hidden="true">·</span> B 组 3 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-05"><strong>05</strong>周六</time>
+              <span>开源 4 款 · 在线 3 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-04/index.html">
-              <time datetime="2026-12-04">2026-12-04</time>
-              <span>A 组 5 款 <span aria-hidden="true">·</span> B 组 0 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-04"><strong>04</strong>周五</time>
+              <span>开源 5 款 · 在线 0 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-03/index.html">
-              <time datetime="2026-12-03">2026-12-03</time>
-              <span>A 组 4 款 <span aria-hidden="true">·</span> B 组 5 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-03"><strong>03</strong>周四</time>
+              <span>开源 4 款 · 在线 5 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-02/index.html">
-              <time datetime="2026-12-02">2026-12-02</time>
-              <span>A 组 5 款 <span aria-hidden="true">·</span> B 组 6 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-02"><strong>02</strong>周三</time>
+              <span>开源 5 款 · 在线 6 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-12-01/index.html">
-              <time datetime="2026-12-01">2026-12-01</time>
-              <span>A 组 8 款 <span aria-hidden="true">·</span> B 组 4 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
-            </a></li></ul>
-        </section>
-<section class="archive-month" aria-labelledby="month-2026-11">
-          <div class="month-heading"><h2 id="month-2026-11">2026 年 11 月</h2><span>28 期</span></div>
-          <ul class="issue-list"><li><a href="2026-11-30/index.html">
-              <time datetime="2026-11-30">2026-11-30</time>
-              <span>A 组 4 款 <span aria-hidden="true">·</span> B 组 0 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-12-01"><strong>01</strong>周二</time>
+              <span>开源 8 款 · 在线 4 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+            </a></li></ul></section><section class="month" id="m2026-11">
+          <h2>2026 年 11 月 <small>28 期</small></h2>
+          <ul><li><a href="2026-11-30/index.html">
+              <time datetime="2026-11-30"><strong>30</strong>周一</time>
+              <span>开源 4 款 · 在线 0 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-29/index.html">
-              <time datetime="2026-11-29">2026-11-29</time>
-              <span>A 组 6 款 <span aria-hidden="true">·</span> B 组 0 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-29"><strong>29</strong>周日</time>
+              <span>开源 6 款 · 在线 0 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-28/index.html">
-              <time datetime="2026-11-28">2026-11-28</time>
-              <span>A 组 4 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-28"><strong>28</strong>周六</time>
+              <span>开源 4 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-27/index.html">
-              <time datetime="2026-11-27">2026-11-27</time>
-              <span>A 组 1 款 <span aria-hidden="true">·</span> B 组 2 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-27"><strong>27</strong>周五</time>
+              <span>开源 1 款 · 在线 2 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-26/index.html">
-              <time datetime="2026-11-26">2026-11-26</time>
-              <span>A 组 2 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-26"><strong>26</strong>周四</time>
+              <span>开源 2 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-25/index.html">
-              <time datetime="2026-11-25">2026-11-25</time>
-              <span>A 组 4 款 <span aria-hidden="true">·</span> B 组 3 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-25"><strong>25</strong>周三</time>
+              <span>开源 4 款 · 在线 3 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-24/index.html">
-              <time datetime="2026-11-24">2026-11-24</time>
-              <span>A 组 9 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-24"><strong>24</strong>周二</time>
+              <span>开源 9 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-23/index.html">
-              <time datetime="2026-11-23">2026-11-23</time>
-              <span>A 组 3 款 <span aria-hidden="true">·</span> B 组 0 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-23"><strong>23</strong>周一</time>
+              <span>开源 3 款 · 在线 0 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-22/index.html">
-              <time datetime="2026-11-22">2026-11-22</time>
-              <span>A 组 3 款 <span aria-hidden="true">·</span> B 组 0 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-22"><strong>22</strong>周日</time>
+              <span>开源 3 款 · 在线 0 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-21/index.html">
-              <time datetime="2026-11-21">2026-11-21</time>
-              <span>A 组 6 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-21"><strong>21</strong>周六</time>
+              <span>开源 6 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-20/index.html">
-              <time datetime="2026-11-20">2026-11-20</time>
-              <span>A 组 4 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-20"><strong>20</strong>周五</time>
+              <span>开源 4 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-19/index.html">
-              <time datetime="2026-11-19">2026-11-19</time>
-              <span>A 组 9 款 <span aria-hidden="true">·</span> B 组 4 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-19"><strong>19</strong>周四</time>
+              <span>开源 9 款 · 在线 4 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-18/index.html">
-              <time datetime="2026-11-18">2026-11-18</time>
-              <span>A 组 9 款 <span aria-hidden="true">·</span> B 组 2 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-18"><strong>18</strong>周三</time>
+              <span>开源 9 款 · 在线 2 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-16/index.html">
-              <time datetime="2026-11-16">2026-11-16</time>
-              <span>A 组 6 款 <span aria-hidden="true">·</span> B 组 4 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-16"><strong>16</strong>周一</time>
+              <span>开源 6 款 · 在线 4 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-15/index.html">
-              <time datetime="2026-11-15">2026-11-15</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 3 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-15"><strong>15</strong>周日</time>
+              <span>开源 10 款 · 在线 3 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-13/index.html">
-              <time datetime="2026-11-13">2026-11-13</time>
-              <span>A 组 3 款 <span aria-hidden="true">·</span> B 组 6 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-13"><strong>13</strong>周五</time>
+              <span>开源 3 款 · 在线 6 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-12/index.html">
-              <time datetime="2026-11-12">2026-11-12</time>
-              <span>A 组 2 款 <span aria-hidden="true">·</span> B 组 2 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-12"><strong>12</strong>周四</time>
+              <span>开源 2 款 · 在线 2 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-11/index.html">
-              <time datetime="2026-11-11">2026-11-11</time>
-              <span>A 组 9 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-11"><strong>11</strong>周三</time>
+              <span>开源 9 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-10/index.html">
-              <time datetime="2026-11-10">2026-11-10</time>
-              <span>A 组 3 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-10"><strong>10</strong>周二</time>
+              <span>开源 3 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-09/index.html">
-              <time datetime="2026-11-09">2026-11-09</time>
-              <span>A 组 4 款 <span aria-hidden="true">·</span> B 组 6 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-09"><strong>09</strong>周一</time>
+              <span>开源 4 款 · 在线 6 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-08/index.html">
-              <time datetime="2026-11-08">2026-11-08</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 3 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-08"><strong>08</strong>周日</time>
+              <span>开源 10 款 · 在线 3 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-07/index.html">
-              <time datetime="2026-11-07">2026-11-07</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-07"><strong>07</strong>周六</time>
+              <span>开源 10 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-06/index.html">
-              <time datetime="2026-11-06">2026-11-06</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 1 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-06"><strong>06</strong>周五</time>
+              <span>开源 10 款 · 在线 1 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-05/index.html">
-              <time datetime="2026-11-05">2026-11-05</time>
-              <span>A 组 8 款 <span aria-hidden="true">·</span> B 组 2 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-05"><strong>05</strong>周四</time>
+              <span>开源 8 款 · 在线 2 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-04/index.html">
-              <time datetime="2026-11-04">2026-11-04</time>
-              <span>A 组 6 款 <span aria-hidden="true">·</span> B 组 3 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-04"><strong>04</strong>周三</time>
+              <span>开源 6 款 · 在线 3 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-03/index.html">
-              <time datetime="2026-11-03">2026-11-03</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-03"><strong>03</strong>周二</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-02/index.html">
-              <time datetime="2026-11-02">2026-11-02</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 10 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+              <time datetime="2026-11-02"><strong>02</strong>周一</time>
+              <span>开源 10 款 · 在线 10 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
             </a></li><li><a href="2026-11-01/index.html">
-              <time datetime="2026-11-01">2026-11-01</time>
-              <span>A 组 10 款 <span aria-hidden="true">·</span> B 组 7 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
-            </a></li></ul>
-        </section>
-  </main>
+              <time datetime="2026-11-01"><strong>01</strong>周日</time>
+              <span>开源 10 款 · 在线 7 款</span><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+            </a></li></ul></section></main>
+<footer class="shell bottom"><span>Vibe Arcade　/　Vibe Coding 游戏合集</span><a href="#top">回到顶部 <svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></footer>
+<p role="status" id="toast" hidden></p>
 </body>
 </html>

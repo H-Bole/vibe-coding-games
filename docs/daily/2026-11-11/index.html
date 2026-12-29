@@ -1,35 +1,46 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2026-11-11 游戏精选日报">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>2026-11-11 游戏精选日报 · Vibe Coding 游戏合集</title>
-  <link rel="stylesheet" href="../../assets/style.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2026-11-11 游戏精选日报">
+<meta name="theme-color" content="#fffbee">
+<title>2026-11-11 游戏精选日报 · Vibe Arcade · Vibe Coding 游戏合集</title>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/style.css?v=2">
+<script src="../../assets/search.js?v=2" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Vibe Coding</a>
-      <nav class="primary-nav" aria-label="主导航">
-        <a href="../../index.html">游戏合集</a>
-        <a href="../../daily/index.html" aria-current="location">日报归档</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="shell">
-
-    <header class="page-heading report-heading">
-      <h1><time datetime="2026-11-11">2026-11-11</time> 游戏精选</h1>
-      <p>A 组 · 开源 9 款 <span aria-hidden="true">/</span> B 组 · 未找到源码 1 款</p>
-    </header>
-    <nav class="recent-issues" aria-label="最近七期日报">
-      <span>最近七期</span>
-      <div class="issue-tabs"><a href="../2026-12-29/index.html"><time datetime="2026-12-29">2026-12-29</time></a><a href="../2026-12-28/index.html"><time datetime="2026-12-28">2026-12-28</time></a><a href="../2026-12-27/index.html"><time datetime="2026-12-27">2026-12-27</time></a><a href="../2026-12-26/index.html"><time datetime="2026-12-26">2026-12-26</time></a><a href="../2026-12-25/index.html"><time datetime="2026-12-25">2026-12-25</time></a><a href="../2026-12-24/index.html"><time datetime="2026-12-24">2026-12-24</time></a><a href="../2026-12-23/index.html"><time datetime="2026-12-23">2026-12-23</time></a><a class="all-issues" href="../index.html">全部日期</a></div>
+<body class="report" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6ZM6 11h4M8 9v4m7-1h.1m2.5-2h.1"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h16v14q0 2-2 2H4q-2 0-2-2V8h3m0-4v14q0 2-1 2M9 8h4v4H9zm7 0h2m-2 4h2m-9 4h9"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.4C-1 6.7 6.3 0 12 6.6 17.7 0 25 6.7 20.5 12.4Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10.5a6.8 6.8 0 1 0-13.6 0 6.8 6.8 0 0 0 13.6 0M16 16l5 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 7h.4M16.7 7h.4m-5.3 5h.4M7 17h.4m9.3 0h.4"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 4h18v5H3zm2 5v11h14V9m-9 4h4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol></svg>
+<a class="skip" href="#main-content">跳到主要内容</a>
+<header class="masthead">
+  <div class="shell topbar">
+    <a class="brand" href="../../index.html"><img width="46" height="36" src="../../assets/icon.svg" alt="">Vibe Arcade</a>
+    <nav aria-label="主导航">
+      <a id="hall" href="../../index.html"><svg class="icon i-pad" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pad"/></svg>游戏大厅</a>
+      <a href="../../daily/index.html" aria-current="page"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>日报归档</a>
+      <a id="saved" href="../../index.html#favorites" data-js><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg>我的收藏<span id="saved-count"></span></a>
+      <details class="sites">
+        <summary><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg>更多游戏站<svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></summary>
+        <div>
+          <a class="" href="https://agentplugins.pro/ai-games/claude-opus-5-6/" target="_blank" rel="noopener noreferrer">Awesome Claude Opus 5.6 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://agentplugins.pro/ai-games/gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Awesome GPT-6.3 Astra <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://vibefin.github.io/awesome-opus-5.5-games/" target="_blank" rel="noopener noreferrer">Awesome Opus 5.5 Games <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://momozi1996.github.io/ai-games/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 中文游戏厅 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
     </nav>
+    <div class="tools" data-js>
+      <label class="search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="game-search" type="search" aria-label="搜索游戏、玩法或模型" placeholder="搜索游戏、玩法、模型" autocomplete="off"><kbd>/</kbd></label>
+      <button id="theme" aria-label="切换深色模式" title="切换主题"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="shell" id="main-content">
+    <header class="banner"><span>VOL. 011　/　<time datetime="2026-11-11">2026-11-11</time></span>
+      <h1>游戏精选日报</h1><p>A 组 · 开源 9 款　 /　 B 组 · 未找到源码 1 款</p>
+    </header>
+    <nav class="pager" aria-label="切换日报"><a href="../2026-11-10/index.html"><svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg> 上一期</a><a href="../index.html"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>全部日期</a><a href="../2026-11-12/index.html">下一期 <svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></a></nav>
     <article class="report-content" aria-label="日报正文"><section><h2>先试这三款</h2><p class="sub">按本期口味、玩法和本次可观察到的操作挑选。</p><div class="picks"><article class="pick"><span class="number">01 · 蜜蜂探索</span><h3><a href="https://hivebound.zernonia.workers.dev/" target="_blank" rel="noopener noreferrer">Hivebound</a></h3><p>飞过六角花田，慢慢采蜜、结识伙伴并建设蜂巢。本次已移动一格。</p></article><article class="pick"><span class="number">02 · 物理叠叠乐</span><h3><a href="https://lewisca.github.io/Balloon-Stack/" target="_blank" rel="noopener noreferrer">Balloon Stack</a></h3><p>把柔软气球稳稳叠进角落，手感和摆放时机都是挑战。本次放入一个。</p></article><article class="pick"><span class="number">03 · 单键堆塔</span><h3><a href="https://matsaraiva.github.io/sunspire-threejs/" target="_blank" rel="noopener noreferrer">Sunspire</a></h3><p>瞄准时机搭 12 层楼，规则一眼就懂。本次成功放下第一层。</p></article></div></section>
 <section><h2>A 组 · 公开开源且可在线试玩 <small>9 / 10</small></h2><p class="sub">项目代码及许可证均已核对；第三方素材、字体与商标另有约束时在表中注明。</p><div class="table-wrap"><table><thead><tr><th scope="col">游戏 / 门槛</th><th scope="col">玩法 / 本次验证</th><th scope="col">开发模型</th><th scope="col">源码 / 授权</th><th scope="col">评价依据</th></tr></thead><tbody><tr><td data-label="游戏 / 门槛"><a href="https://hivebound.zernonia.workers.dev/" target="_blank" rel="noopener noreferrer">Hivebound</a><span class="meta">免费；作者说明免登录。</span></td><td data-label="玩法 / 本次验证">飞越六角岛屿、采蜜、结识野蜂并建设蜂巢；轻松探索有逐步扩展的目标。<span class="meta test">已短试玩：按 W 后飞行由 0 格变为 1 格；尚未验证采蜜或经营循环。</span></td><td data-label="开发模型">Claude Opus 5.5 编写代码；作者负责创意和试玩。<span class="links"><a href="https://www.reddit.com/r/aigamedev/comments/1wtzdll/my_daughter_asked_for_cute_bees_so_i_made_a_cozy/" target="_blank" rel="noopener noreferrer">模型证据</a></span></td><td data-label="源码 / 授权"><a href="https://github.com/zernonia/hivebound" target="_blank" rel="noopener noreferrer">源码仓库</a> · <a href="https://github.com/zernonia/hivebound/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></td><td data-label="评价依据">未找到可靠的玩家评分或赛事成绩。</td></tr>
 <tr><td data-label="游戏 / 门槛"><a href="https://lewisca.github.io/Balloon-Stack/" target="_blank" rel="noopener noreferrer">Balloon Stack</a><span class="meta">免费；网页未见登录要求。</span></td><td data-label="玩法 / 本次验证">反向叠叠乐：把 11 个不同弹性、黏性的气球放进角落，防止滚落；可单人或对抗电脑。<span class="meta test">已短试玩：拖入一个气球，进度从 0/11 到 1/11；未完成整局。</span></td><td data-label="开发模型">Claude Opus 5.5 共同参与盆栽树绘制及失败后的气球爆破表现；证据不证明它写了全部核心玩法。<span class="links"><a href="https://github.com/lewisca/Balloon-Stack/commit/a756dc20ffd7cf231d926f6f0cb07941452ba95f" target="_blank" rel="noopener noreferrer">模型证据</a></span></td><td data-label="源码 / 授权"><a href="https://github.com/lewisca/Balloon-Stack" target="_blank" rel="noopener noreferrer">源码仓库</a> · <a href="https://github.com/lewisca/Balloon-Stack/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></td><td data-label="评价依据">未找到可靠的玩家评分或赛事成绩。</td></tr>
@@ -43,6 +54,8 @@
 <section><h2>B 组 · 本次未找到公开源码 <small>1 / 10</small></h2><p class="sub">仅表示检索范围内未找到，并非断言作者从未发布；有可读项目代码但授权不明的候选放在线索区。</p><div class="table-wrap"><table><thead><tr><th scope="col">游戏 / 门槛</th><th scope="col">玩法 / 本次验证</th><th scope="col">开发模型</th><th scope="col">源码核对</th><th scope="col">评价依据</th></tr></thead><tbody><tr><td data-label="游戏 / 门槛"><a href="https://soupsarah.itch.io/god-inc" target="_blank" rel="noopener noreferrer">GOD Inc.</a><span class="meta">网页免费；未独立验证免登录，加载资源约 76 MB。</span></td><td data-label="玩法 / 本次验证">扮演“神明实习生”，塑造六角星球地形、发展信徒并与对手竞争。<span class="meta test">已启动到游戏标题和员工手册，未进入星球操作；使用本次环境。</span></td><td data-label="开发模型">作者称 Claude Opus 5.5 协助编程，Gemini 3.1 Pro 参与部分脚本和构思；GPT-SOL6 主要用于美术与声音。<span class="links"><a href="https://itch.io/jam/jamference-ai-game-jam-hack-2/rate/5199019" target="_blank" rel="noopener noreferrer">模型证据</a></span></td><td data-label="源码核对">本次核对作者主页、作品名及公开仓库搜索，未找到公开游戏工程源码；试玩包主要脚本为 Godot 编译产物。<span class="links"><a href="https://soupsarah.itch.io/" target="_blank" rel="noopener noreferrer">作者主页</a></span></td><td data-label="评价依据">Jamference Hack 2 趣味 #12/37，3.111/5；综合 #14/37，3.370/5，9 人评分。评论提到网页卡顿、部分菜单超出屏幕。<span class="links"><a href="https://itch.io/jam/jamference-ai-game-jam-hack-2/rate/5199019" target="_blank" rel="noopener noreferrer">原始成绩</a></span></td></tr></tbody></table></div></section>
 <section><h2>待核验线索与保守排除</h2><div class="notes"><ul><li><strong><a href="https://juslangit.itch.io/keep-it-crispy" target="_blank" rel="noopener noreferrer">Keep It Crispy</a></strong>：Opus 5.5 参与代码，Godot 主体脚本为编译产物；网页却公开飞龙倾斜操控等项目专用代码，许可证未核清。试玩进入场景后被误识别横屏而暂停。</li><li><strong><a href="https://milchinien.itch.io/sandcastle" target="_blank" rel="noopener noreferrer">Sandcastle</a></strong>：作者称 Opus 5.5 编程；试玩包有可辨识沙子、海浪与过关规则，未找到明确项目许可证。</li><li><strong><a href="https://woflo.itch.io/all-you-mean-to-me" target="_blank" rel="noopener noreferrer">all you mean to me</a></strong>：作者称 Opus 5.5 参与开发；主包为编译脚本，网页有项目专用加载及渲染适配代码，许可未核清；当前比赛尚在投票。</li><li><strong><a href="https://discodino.netlify.app/" target="_blank" rel="noopener noreferrer">DiscoDino: Lost Worlds</a></strong>：作者模型原帖网页本次访问受限；主脚本为编译产物，但账号与云存档代码可读，项目许可未核清。</li><li><strong><a href="https://artsiom-beep.github.io/delivery-dash/" target="_blank" rel="noopener noreferrer">Delivery Dash</a></strong>：代码 MIT，第三方美术另有许可；Fable 5.1 署名的整理提交日期早于模型 2026 年 9 月发布，实际开发模型存疑。已启动并按 W，画面发生移动。 <a href="https://github.com/Artsiom-beep/delivery-dash" target="_blank" rel="noopener noreferrer">仓库</a></li><li><strong><a href="https://vibe-harbor-master.pages.dev/" target="_blank" rel="noopener noreferrer">Harbor Master</a></strong>：源码 MIT 且有 Opus 5.5 说明，但本次试玩地址 HTTP 403，无法确认可在线试玩。 <a href="https://github.com/hirosichen/ai-harbor-master-game" target="_blank" rel="noopener noreferrer">仓库</a></li><li><strong><a href="https://bridge-mind.github.io/turbo-kart-rush/" target="_blank" rel="noopener noreferrer">Turbo Kart Rush</a></strong>：独立仓库与试玩地址，但同作者同题的 Turbo Kart Rally 已推荐；为避免把相近作品误计为新作，暂列线索。 <a href="https://github.com/bridge-mind/turbo-kart-rush" target="_blank" rel="noopener noreferrer">仓库</a></li><li><strong><a href="https://cfrog25.itch.io/castle-courier" target="_blank" rel="noopener noreferrer">Castle Courier</a>（历史线索）</strong>：试玩包含可读投递逻辑，许可仍未核清；比赛趣味并列第 6、3.8/5、5 票。<a href="https://itch.io/jam/slapjam-ai-1/rate/5079820" target="_blank" rel="noopener noreferrer">原始成绩</a></li></ul></div></section>
 <section><h2>本次检索与验证边界</h2><p class="notice">目标各 10 款；A 缺 1 款、B 缺 9 款。主要卡在可读代码的许可证、作者模型版本、试玩入口可达性以及与历史作品的身份区分。没有用截图分数、星数或尚未结束的投票凑数。</p><p>检索覆盖 GitHub 源码及提交、作者 Reddit、itch.io 作者页与 Jamference／Slapjam 原始比赛页、公开网页搜索，并按历史游戏名、别名、试玩地址和仓库去重。比赛名次标明榜项、参赛数和评分人数；小样本评分只能作为有限参考。</p><p>本期试玩使用本次环境，部分 itch 页面处于已登录状态；页面或 HTTP 200 只能证明入口可访问。所有试玩均未完成完整玩法循环，未做真实手机、跨浏览器或完整通关验证。个别作品的模型依据是作者仓库提交中的共同署名，不能据此推断其完成了全部代码。</p></section><footer>生成日期按本次运行开始时的北京时间确定。外链指向作品、作者或赛事原始资料；作品内容、价格与可用性可能变化。</footer></article>
-  </main>
+    <nav class="pager" aria-label="切换日报"><a href="../2026-11-10/index.html"><svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg> 上一期</a><a href="../index.html"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>全部日期</a><a href="../2026-11-12/index.html">下一期 <svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></a></nav></main>
+<footer class="shell bottom"><span>Vibe Arcade　/　Vibe Coding 游戏合集</span><a href="#top">回到顶部 <svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></footer>
+<p role="status" id="toast" hidden></p>
 </body>
 </html>

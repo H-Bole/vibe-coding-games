@@ -418,6 +418,7 @@ def read_archive(archive: Path) -> tuple[list[dict], list[dict]]:
             "group": group,
             "date": day,
             "play": public_url(entry["play_url"]),
+            "cover": public_url(entry.get("cover_url")),
             "repository": public_url(entry["repository_url"]),
             "summary": "",
             "model": "",

@@ -1,35 +1,46 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2026-11-01 游戏精选日报">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>2026-11-01 游戏精选日报 · Vibe Coding 游戏合集</title>
-  <link rel="stylesheet" href="../../assets/style.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2026-11-01 游戏精选日报">
+<meta name="theme-color" content="#fffbee">
+<title>2026-11-01 游戏精选日报 · Vibe Arcade · Vibe Coding 游戏合集</title>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/style.css?v=2">
+<script src="../../assets/search.js?v=2" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Vibe Coding</a>
-      <nav class="primary-nav" aria-label="主导航">
-        <a href="../../index.html">游戏合集</a>
-        <a href="../../daily/index.html" aria-current="location">日报归档</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="shell">
-
-    <header class="page-heading report-heading">
-      <h1><time datetime="2026-11-01">2026-11-01</time> 游戏精选</h1>
-      <p>A 组 · 开源 10 款 <span aria-hidden="true">/</span> B 组 · 未找到源码 7 款</p>
-    </header>
-    <nav class="recent-issues" aria-label="最近七期日报">
-      <span>最近七期</span>
-      <div class="issue-tabs"><a href="../2026-12-29/index.html"><time datetime="2026-12-29">2026-12-29</time></a><a href="../2026-12-28/index.html"><time datetime="2026-12-28">2026-12-28</time></a><a href="../2026-12-27/index.html"><time datetime="2026-12-27">2026-12-27</time></a><a href="../2026-12-26/index.html"><time datetime="2026-12-26">2026-12-26</time></a><a href="../2026-12-25/index.html"><time datetime="2026-12-25">2026-12-25</time></a><a href="../2026-12-24/index.html"><time datetime="2026-12-24">2026-12-24</time></a><a href="../2026-12-23/index.html"><time datetime="2026-12-23">2026-12-23</time></a><a class="all-issues" href="../index.html">全部日期</a></div>
+<body class="report" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6ZM6 11h4M8 9v4m7-1h.1m2.5-2h.1"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h16v14q0 2-2 2H4q-2 0-2-2V8h3m0-4v14q0 2-1 2M9 8h4v4H9zm7 0h2m-2 4h2m-9 4h9"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.4C-1 6.7 6.3 0 12 6.6 17.7 0 25 6.7 20.5 12.4Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10.5a6.8 6.8 0 1 0-13.6 0 6.8 6.8 0 0 0 13.6 0M16 16l5 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 7h.4M16.7 7h.4m-5.3 5h.4M7 17h.4m9.3 0h.4"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 4h18v5H3zm2 5v11h14V9m-9 4h4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol></svg>
+<a class="skip" href="#main-content">跳到主要内容</a>
+<header class="masthead">
+  <div class="shell topbar">
+    <a class="brand" href="../../index.html"><img width="46" height="36" src="../../assets/icon.svg" alt="">Vibe Arcade</a>
+    <nav aria-label="主导航">
+      <a id="hall" href="../../index.html"><svg class="icon i-pad" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pad"/></svg>游戏大厅</a>
+      <a href="../../daily/index.html" aria-current="page"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>日报归档</a>
+      <a id="saved" href="../../index.html#favorites" data-js><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg>我的收藏<span id="saved-count"></span></a>
+      <details class="sites">
+        <summary><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg>更多游戏站<svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></summary>
+        <div>
+          <a class="" href="https://agentplugins.pro/ai-games/claude-opus-5-6/" target="_blank" rel="noopener noreferrer">Awesome Claude Opus 5.6 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://agentplugins.pro/ai-games/gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Awesome GPT-6.3 Astra <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://vibefin.github.io/awesome-opus-5.5-games/" target="_blank" rel="noopener noreferrer">Awesome Opus 5.5 Games <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://momozi1996.github.io/ai-games/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 中文游戏厅 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
     </nav>
+    <div class="tools" data-js>
+      <label class="search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="game-search" type="search" aria-label="搜索游戏、玩法或模型" placeholder="搜索游戏、玩法、模型" autocomplete="off"><kbd>/</kbd></label>
+      <button id="theme" aria-label="切换深色模式" title="切换主题"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="shell" id="main-content">
+    <header class="banner"><span>VOL. 001　/　<time datetime="2026-11-01">2026-11-01</time></span>
+      <h1>游戏精选日报</h1><p>A 组 · 开源 10 款　 /　 B 组 · 未找到源码 7 款</p>
+    </header>
+    <nav class="pager" aria-label="切换日报"><span></span><a href="../index.html"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>全部日期</a><a href="../2026-11-02/index.html">下一期 <svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></a></nav>
     <article class="report-content" aria-label="日报正文"><section class="stats"><div class="stat"><span>开源并可试玩</span><strong>10</strong></div><div class="stat"><span>未找到公开源码</span><strong>7</strong></div><div class="stat"><span>主名单合计</span><strong>17</strong></div></section><article class="report"><p>今天核实了 <strong>A组10款、B组7款，共17款</strong>。B组还缺3款：失效链接、源码归属不清，以及尚未证明有完整玩法循环的作品，均未计入。</p>
 <p>先试这3款：</p>
 <ol><li><strong><a href="https://gamesbyai.github.io/dustlight/" target="_blank" rel="noopener noreferrer">Dustlight</a></strong>：提着灯笼探索空岛、收集火种、重建地标，节奏轻缓。已实际进入场景，移动并收集到第一枚火种。</li><li><strong><a href="https://lumina-cosmic-garden.vercel.app/" target="_blank" rel="noopener noreferrer">LUMINA</a></strong>：宇宙花园主题三消，容易上手，有特殊晶体和关卡目标。已实际完成消除，确认分数、步数和能量反馈正常。</li><li><strong><a href="https://silent-meridian.pjstack.dev/" target="_blank" rel="noopener noreferrer">静默子午线</a></strong>：中文场景解谜，通过“现在／回声”两个时间状态寻找线索。已操作调查、手记和时间切换；偏动脑，但没有倒计时。</li></ol>
@@ -44,6 +55,8 @@
 <ul><li><strong><a href="https://melon-game.jack-514.chatgpt.site/" target="_blank" rel="noopener noreferrer">瓜体实验室</a></strong>：软体西瓜合成，很符合你的口味。<a href="https://github.com/Ayi1337/gpt6-astra-one-shot-games" target="_blank" rel="noopener noreferrer">作者仓库</a>明确使用GPT‑6 Astra，也有完整代码，但<strong>未找到许可证</strong>，不能按已开源计数。</li><li><strong><a href="https://www.angiecarel.com/jiggle-buddies" target="_blank" rel="noopener noreferrer">Jiggle Buddies</a></strong>：可拉伸、抛掷的果冻物理玩具；<a href="https://x.com/angie_carel/status/2103876982819954689" target="_blank" rel="noopener noreferrer">作者说明使用Opus 5.5</a>。尚未证明有完整游戏循环，暂不占B组名额。</li><li>Nushi Fishing试玩链接失效；Clunk与已发现公开仓库的版本关系未清；Volley Rally的代码公开及授权边界待核实。</li></ul>
 <p>本次覆盖了游戏目录、GitHub、作者博客、Reddit和X，并排除了本聊天已推荐作品。X原帖部分无法直接读取，使用只读镜像核对了作者全文；本期没有取得可用的高排名Game Jam成绩证据。</p>
 <p>未通关或本地构建；除明确标注短玩的4款外，其余主要完成链接与资料核验。复用源码时，尤其注意Dustlight、Dopa Drill和小羊慢慢的素材授权区别。</p></article><footer class="scope">本页根据 2026-11-01 原日报存档生成；内容和链接反映当次调查，制作存档时未重新联网核验。</footer></article>
-  </main>
+    <nav class="pager" aria-label="切换日报"><span></span><a href="../index.html"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>全部日期</a><a href="../2026-11-02/index.html">下一期 <svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></a></nav></main>
+<footer class="shell bottom"><span>Vibe Arcade　/　Vibe Coding 游戏合集</span><a href="#top">回到顶部 <svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></footer>
+<p role="status" id="toast" hidden></p>
 </body>
 </html>

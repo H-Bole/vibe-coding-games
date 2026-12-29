@@ -1,207 +1,276 @@
-"""Render the game directory and daily reports for a static site."""
+"""Static arcade catalogue and the complete, sanitised daily archive."""
 
+import json
+from pathlib import Path
+from archive import public_url
 from collections import Counter, defaultdict
+from datetime import date
+from hashlib import sha256
 from html import escape
 from urllib.parse import urlsplit
 
-
-SITE_NAME = "Vibe Coding 游戏合集"
-GROUPS = {"A": "A 组 · 开源", "B": "B 组 · 未找到源码", "early": "早期收藏"}
+from catalog import GENRES, genre, model_family, model_label
 
 
-def external_link(url: str, label: str, css_class: str = "") -> str:
-    try:
-        parts = urlsplit(url)
-    except ValueError:
+SITE_NAME = "Vibe Arcade · Vibe Coding 游戏合集"
+GROUPS = {"A": "开源游戏", "B": "在线精选", "early": "早期收藏"}
+ICONS = {
+    "pad": "M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6ZM6 11h4M8 9v4m7-1h.1m2.5-2h.1",
+    "news": "M5 4h16v14q0 2-2 2H4q-2 0-2-2V8h3m0-4v14q0 2-1 2M9 8h4v4H9zm7 0h2m-2 4h2m-9 4h9",
+    "heart": "M12 21 3.5 12.4C-1 6.7 6.3 0 12 6.6 17.7 0 25 6.7 20.5 12.4Z",
+    "search": "M17 10.5a6.8 6.8 0 1 0-13.6 0 6.8 6.8 0 0 0 13.6 0M16 16l5 5",
+    "moon": "M21 13A9 9 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z",
+    "sun": "M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4",
+    "arrow": "M5 19 19 5M6 5h13v13",
+    "dice": "M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 7h.4M16.7 7h.4m-5.3 5h.4M7 17h.4m9.3 0h.4",
+    "code": "m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
+    "globe": "M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z",
+    "box": "M3 4h18v5H3zm2 5v11h14V9m-9 4h4",
+    "grid": "M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z",
+    "list": "M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5",
+    "down": "m6 9 6 6 6-6",
+    "close": "m5 5 14 14M5 19 19 5",
+    "play": "M6 4v16l14-8Z",
+    "back": "M20 12H4m7-7-7 7 7 7",
+    "up": "M12 20V4m-7 7 7-7 7 7",
+    "sort": "M4 6h16M4 12h11M4 18h6",
+}
+
+
+def icon(name):
+    return f'<svg class="icon i-{name}" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-{name}"/></svg>'
+
+
+def link(url, label, cls=""):
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
         return ""
-    if parts.scheme not in {"http", "https"} or not parts.netloc:
-        return ""
-    style = f' class="{escape(css_class)}"' if css_class else ""
-    return f'<a{style} href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(label)}</a>'
+    return f'<a class="{cls}" href="{escape(url)}" target="_blank" rel="noopener noreferrer">{label}</a>'
 
 
-def page(title: str, description: str, root: str, active: str, body: str) -> str:
-    home_current = ' aria-current="page"' if active == "home" else ""
-    archive_current = ' aria-current="page"' if active == "archive" else ""
-    if active == "report":
-        archive_current = ' aria-current="location"'
-    script = f'<script src="{root}assets/search.js" defer></script>' if active == "home" else ""
+def page(title, description, root, active, body):
+    home = ' aria-current="page"' if active == "home" else ""
+    daily = ' aria-current="page"' if active != "home" else ""
+    symbols = "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24"><path d="{v}"/></symbol>' for k, v in ICONS.items())
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{escape(description)}">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>{escape(title)}</title>
-  <link rel="stylesheet" href="{root}assets/style.css">
-  {script}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{escape(description)}">
+<meta name="theme-color" content="#fffbee">
+<title>{escape(title)}</title>
+<link rel="icon" href="{root}assets/icon.svg">
+<link rel="stylesheet" href="{root}assets/style.css?v=2">
+<script src="{root}assets/search.js?v=2" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="{root}index.html"><span class="brand-mark" aria-hidden="true"></span>Vibe Coding</a>
-      <nav class="primary-nav" aria-label="主导航">
-        <a href="{root}index.html"{home_current}>游戏合集</a>
-        <a href="{root}daily/index.html"{archive_current}>日报归档</a>
-      </nav>
+<body class="{active}" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{symbols}</svg>
+<a class="skip" href="#main-content">跳到主要内容</a>
+<header class="masthead">
+  <div class="shell topbar">
+    <a class="brand" href="{root}index.html"><img width="46" height="36" src="{root}assets/icon.svg" alt="">Vibe Arcade</a>
+    <nav aria-label="主导航">
+      <a id="hall" href="{root}index.html"{home}>{icon("pad")}游戏大厅</a>
+      <a href="{root}daily/index.html"{daily}>{icon("news")}日报归档</a>
+      <a id="saved" href="{root}index.html#favorites" data-js>{icon("heart")}我的收藏<span id="saved-count"></span></a>
+      <details class="sites">
+        <summary>{icon("globe")}更多游戏站{icon("down")}</summary>
+        <div>
+          {link("https://agentplugins.pro/ai-games/claude-opus-5-6/", "Awesome Claude Opus 5.6 " + icon("arrow"))}
+          {link("https://agentplugins.pro/ai-games/gpt-6-3-astra/", "Awesome GPT-6.3 Astra " + icon("arrow"))}
+          {link("https://vibefin.github.io/awesome-opus-5.5-games/", "Awesome Opus 5.5 Games " + icon("arrow"))}
+          {link("https://momozi1996.github.io/ai-games/", "GPT-6.3 Astra 中文游戏厅 " + icon("arrow"))}
+        </div>
+      </details>
+    </nav>
+    <div class="tools" data-js>
+      <label class="search">{icon("search")}<input id="game-search" type="search" aria-label="搜索游戏、玩法或模型" placeholder="搜索游戏、玩法、模型" autocomplete="off"><kbd>/</kbd></label>
+      <button id="theme" aria-label="切换深色模式" title="切换主题">{icon("moon")}{icon("sun")}</button>
     </div>
-  </header>
-  <main id="main-content" class="shell">
-  {body}
-  </main>
+  </div>
+</header>
+<main class="shell" id="main-content">{body}</main>
+<footer class="shell bottom"><span>Vibe Arcade　/　Vibe Coding 游戏合集</span><a href="#top">回到顶部 {icon("up")}</a></footer>
+<p role="status" id="toast" hidden></p>
 </body>
 </html>
 '''
 
 
-def game_card(game: dict, report_dates: set[str]) -> str:
-    name = game["name"]
-    aliases = " ".join(game.get("aliases") or [])
-    group = game["group"]
-    date = game.get("date", "")
-    summary = game.get("summary", "")
-    model = game.get("model", "")
-    license_name = game.get("license", "")
-    mobile = game.get("mobile", "")
-    play = external_link(game.get("play", ""), "在线试玩", "card-play")
-    repository = external_link(game.get("repository", ""), "源码", "card-link")
-    date_label = f'<time datetime="{escape(date)}">{escape(date)}</time>' if date else ""
-    report = f'<a class="card-link" href="daily/{escape(date)}/index.html">看日报</a>' if date in report_dates else ""
-    model_link = external_link(game.get("model_url", ""), model) if model else ""
-    license_link = external_link(game.get("license_url", ""), license_name) if license_name else ""
-    evidence_items = [
-        ("开发模型", model_link or escape(model)),
-        ("代码许可", license_link or escape(license_name)),
-        ("手机支持", escape(mobile)),
+COVERS = json.loads((Path(__file__).resolve().parents[1] / "site/covers.json").read_text(encoding="utf8"))
+
+
+def cover(game, lazy=True):
+    url = public_url(game.get("cover") or COVERS.get(game["play"]))
+    loading = 'loading="lazy"' if lazy else 'fetchpriority="high"'
+    if not url:
+        return ""
+    return f'<img src="{escape(url)}" alt="" {loading} decoding="async" referrerpolicy="no-referrer">'
+
+
+def spotlight(games):
+    featured = [g for g in games if g["play"] and cover(g)][:3]
+    if not featured:
+        return ""
+    panels, dots = [], []
+    for i, game in enumerate(featured):
+        day = game["date"]
+        issue = f'<a class="issue" href="daily/{day}/index.html">当期日报 {icon("arrow")}</a>' if day else ""
+        summary = game["summary"].split("未实玩")[0].split("实玩")[0].strip()
+        panels.append(f'''<article class="slide" {"" if not i else "hidden"}>
+          <div class="scene">{cover(game, bool(i))}</div>
+          <div class="pitch"><div class="eyebrow"><b>★</b> 精选游戏 <i></i> {escape(day.replace("-", "."))}</div>
+          <h2>{escape(game["name"])}</h2>
+          <p>{escape(summary)}</p>
+          <div class="hero-actions">{link(game["play"], icon("play") + "立即试玩", "btn yellow")}{issue}</div></div>
+        </article>''')
+        dots.append(f'<button aria-label="精选游戏 {i+1}" aria-pressed="{str(not i).lower()}"></button>')
+    return f'''<section class="hero" aria-label="精选游戏">
+      {"".join(panels)}
+      <div class="slide-controls" data-js><button aria-label="上一款">{icon("back")}</button>
+      <div class="dots">{"".join(dots)}</div><button aria-label="下一款">{icon("back")}</button></div>
+    </section>'''
+
+
+def game_card(game, dates):
+    name, group, day = (escape(game[k]) for k in ("name", "group", "date"))
+    key = sha256((game["play"] or game["repository"] or name).encode()).hexdigest()[:16]
+    category = genre(game)
+    model, license_name = escape(game["model"]), escape(game["license"])
+    summary = escape(game["summary"])
+    play = link(game["play"], icon("play") + "试玩", "play")
+    repository = link(game["repository"], icon("code") + "源码", "repo")
+    report = f'<a href="daily/{day}/index.html">查看当期日报 {icon("arrow")}</a>' if day in dates else ""
+    photo = public_url(game.get("cover") or COVERS.get(game["play"]))
+    evidence = [
+        ("收录日期", day or "早期收藏，日期未记录"),
+        ("开发模型", link(game["model_url"], model) or model),
+        ("代码许可", link(game["license_url"], license_name) or license_name),
+        ("手机支持", escape(game["mobile"])),
+        ("图片来源", link(photo, "查看原图 " + icon("arrow"))),
     ]
-    evidence = "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in evidence_items if value)
-    evidence_block = f'<dl class="game-evidence">{evidence}</dl>' if evidence else ""
-    summary_block = f'<p class="game-summary">{escape(summary)}</p>' if summary else ""
-    early_note = ""
-    if group == "early":
-        missing = [label for label, value in (("收录日期", date), ("试玩入口", play), ("代码许可", license_name)) if not value]
-        if missing:
-            early_note = f'<p class="game-note">档案未记录{"、".join(missing)}。</p>'
-    actions = f'<div class="game-actions">{play}{repository}{report}</div>' if play or repository or report else ""
-    return f'''<article class="game-card" data-group="{escape(group)}" data-name="{escape(name)}" data-aliases="{escape(aliases)}">
-  <div class="game-meta"><span class="game-group">{GROUPS[group]}</span>{date_label}</div>
-  <h3>{escape(name)}</h3>
-  {summary_block}
-  {evidence_block}
-  {early_note}
-  {actions}
+    if group == "B":
+        evidence.append(("源码核对", "截至收录时未找到公开源码"))
+    if not play:
+        evidence.append(("试玩入口", "早期档案未记录试玩地址"))
+    rows = "".join(f"<dt>{label}</dt><dd>{value}</dd>" for label, value in evidence if value)
+    return f'''<article class="game" data-key="{key}" data-group="{group}" data-genre="{category}" data-family="{model_family(game)}" data-aliases="{escape(" ".join(game["aliases"]))}">
+  <div class="cover"><strong aria-hidden="true">{name}</strong>{cover(game)}
+    <span class="badge">{("开源" if group == "A" else "在线" if group == "B" else "早期")}</span>
+    <button data-js class="save" aria-label="收藏 {name}" aria-pressed="false">{icon("heart")}</button>
+  </div>
+  <div class="info">
+    <h3>{name}</h3>
+    <p class="description">{summary}</p>
+    <div class="meta"><span>{category}</span><span>{model_label(game)}</span></div>
+    <details><summary>详情与依据</summary><dl>{rows}</dl>{report}</details>
+    <div class="actions">{repository}{play}</div>
+  </div>
 </article>'''
 
 
-def home(games: list[dict], reports: list[dict]) -> str:
-    report_dates = {report["date"] for report in reports}
-    counts = Counter(game["group"] for game in games)
-    filter_labels = {"all": "全部", **GROUPS}
-    filters = []
-    for group, label in filter_labels.items():
+def dropdown(id_, label, options):
+    choices = "".join(f'<option value="{value}">{title}</option>' for value, title in options)
+    return f'<label class="dropdown"><select id="{id_}" aria-label="{label}">{choices}</select>{icon("down")}</label>'
+
+
+def home(games, reports):
+    dates = {r["date"] for r in reports}
+    counts = Counter(g["group"] for g in games)
+    buttons = []
+    for (group, title), glyph in zip({"all": "全部游戏", **GROUPS}.items(), ("grid", "code", "globe", "box")):
         count = len(games) if group == "all" else counts[group]
-        pressed = "true" if group == "all" else "false"
-        filters.append(f'<button type="button" data-filter="{group}" aria-pressed="{pressed}">{label} <span>{count}</span></button>')
-    latest = ""
-    if reports:
-        date = escape(reports[0]["date"])
-        latest = f'''<a class="latest" href="daily/{date}/index.html">
-          <span>最新一期</span><strong>{date}</strong><span>查看日报 <span aria-hidden="true">↗</span></span>
-        </a>'''
-    cards = "\n".join(game_card(game, report_dates) for game in games)
-    description = "浏览可在线试玩的 Vibe Coding 游戏，查看玩法、开发模型、开源许可和日报依据。"
-    empty_message = "没有符合条件的游戏。试试其他名称，或切换分组。" if games else "暂时没有已收录的游戏。"
-    empty_hidden = " hidden" if games else ""
+        buttons.append(f'<button data-group="{group}" aria-pressed="{str(group=="all").lower()}">{icon(glyph)}{title}<span>{count}</span></button>')
+    cards = "\n".join(game_card(game, dates) for game in games)
+    types = dropdown("genre", "玩法类型", [("", "全部类型")] + [(g, g) for g in GENRES])
+    models = dropdown("model", "开发模型", [("", "全部模型")] + [(m, m) for m in ("GPT", "Claude", "混合", "其他")])
+    order = dropdown("order", "排序", [("new", "最新收录"), ("old", "最早收录"), ("name", "名称 A-Z")])
     body = f'''
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="hero-copy">
-        <h1 id="home-title"><span lang="en">Vibe Coding</span> <span>游戏合集</span></h1>
-        <p>看玩法、直接试玩，或到日报查阅开发模型与实玩记录。</p>
-      </div>
-      {latest}
-    </section>
-    <section class="directory" aria-labelledby="directory-title">
-      <div class="directory-heading">
-        <h2 id="directory-title">游戏目录</h2>
-        <p id="result-count" aria-live="polite">共 {len(games)} 款</p>
-      </div>
-      <div id="search-tools" class="search-tools" hidden>
-        <div class="search-field" role="search">
-          <label class="sr-only" for="game-search">搜索游戏名称或别名</label>
-          <input id="game-search" type="search" placeholder="搜索游戏名称或别名" autocomplete="off" spellcheck="false">
-        </div>
-        <div class="filters" role="group" aria-label="按收录分组筛选">{''.join(filters)}</div>
-      </div>
-      <div class="games">{cards}</div>
-      <p id="empty-results" class="empty-state"{empty_hidden}>{empty_message}</p>
-    </section>'''
-    return page(SITE_NAME, description, "", "home", body)
+<h1 class="sr" id="home-title">Vibe Coding 游戏合集</h1>
+{spotlight(games)}
+<section id="directory" aria-labelledby="directory-title">
+  <div class="library-heading"><h2 id="directory-title">{icon("pad")}游戏库 <span>{len(games)}</span></h2><div class="quick" data-js><label><input type="checkbox" id="pictured">仅看有图</label><button class="random">{icon("dice")}随机来一款</button></div></div>
+  <div class="toolbar" data-js>
+    <div class="filters" role="group" aria-label="按收录分组筛选">{"".join(buttons)}</div>
+    <div class="options">{types}{models}{order}
+      <div class="views"><button aria-label="网格视图" aria-pressed="true" data-view="grid">{icon("grid")}</button><button aria-label="列表视图" aria-pressed="false" data-view="list">{icon("list")}</button></div>
+    </div>
+  </div>
+  <div class="result" hidden><span id="result-count" aria-live="polite"></span><button id="reset">重置筛选</button></div>
+  <div class="games">{cards}</div>
+  <p id="empty" hidden></p>
+  <button id="more" class="btn" hidden></button>
+  <p class="note-line">封面来自游戏作者或发布平台，缺图时显示游戏名。类型按游戏简介归类。在线精选指收录时未找到公开源码的作品。模型与许可见游戏详情。</p>
+</section>
+<dialog aria-labelledby="dialog-title"><button id="close" aria-label="关闭">{icon("close")}</button><div id="detail"></div><button class="random" id="reroll">{icon("dice")}再来一款</button></dialog>'''
+    return page(SITE_NAME, "按玩法、模型和源码筛选 Vibe Coding 游戏，在线试玩，浏览每日游戏精选。", "", "home", body)
 
 
-def recent_issues(reports: list[dict], prefix: str, current_date: str = "") -> str:
-    if not reports:
-        return ""
-    links = []
-    for report in reports[:7]:
-        date = escape(report["date"])
-        current = ' aria-current="page"' if date == current_date else ""
-        links.append(f'<a href="{prefix}{date}/index.html"{current}><time datetime="{date}">{date}</time></a>')
-    archive_link = f'<a class="all-issues" href="{prefix}index.html">全部日期</a>' if current_date else ""
-    return f'''<nav class="recent-issues" aria-label="最近七期日报">
-      <span>最近七期</span>
-      <div class="issue-tabs">{''.join(links)}{archive_link}</div>
-    </nav>'''
-
-
-def archive(reports: list[dict]) -> str:
+def archive(reports):
     months = defaultdict(list)
-    for report in reports:
-        months[report["date"][:7]].append(report)
+    for r in reports:
+        months[r["date"][:7]].append(r)
     sections = []
-    for month, month_reports in months.items():
+    for month, items in months.items():
         year, number = month.split("-")
-        issues = []
-        for report in month_reports:
-            date = escape(report["date"])
-            issues.append(f'''<li><a href="{date}/index.html">
-              <time datetime="{date}">{date}</time>
-              <span>A 组 {report['a']} 款 <span aria-hidden="true">·</span> B 组 {report['b']} 款</span>
-              <span class="issue-arrow" aria-hidden="true">↗</span>
+        cards = []
+        for r in items:
+            day = r["date"]
+            dt = date.fromisoformat(day)
+            weekday = "一二三四五六日"[dt.weekday()]
+            cards.append(f'''<li><a href="{day}/index.html">
+              <time datetime="{day}"><strong>{dt.day:02}</strong>周{weekday}</time>
+              <span>开源 {r["a"]} 款 · 在线 {r["b"]} 款</span>{icon("arrow")}
             </a></li>''')
-        sections.append(f'''<section class="archive-month" aria-labelledby="month-{month}">
-          <div class="month-heading"><h2 id="month-{month}">{year} 年 {int(number)} 月</h2><span>{len(month_reports)} 期</span></div>
-          <ul class="issue-list">{''.join(issues)}</ul>
-        </section>''')
-    history = "\n".join(sections) or '<p class="empty-state">暂时没有已归档的日报。</p>'
+        sections.append(f'''<section class="month" id="m{month}">
+          <h2>{year} 年 {int(number)} 月 <small>{len(items)} 期</small></h2>
+          <ul>{"".join(cards)}</ul></section>''')
+    links = "".join(f'<a href="#m{m}">{m}</a>' for m in months)
     body = f'''
-    <header class="page-heading">
-      <h1>日报归档</h1>
-      <p>按月浏览 {len(reports)} 期日报，查看当期推荐、试玩记录和证据。</p>
+    <header class="banner"><span>VIBE ARCADE　/　DAILY</span>
+      <h1>日报归档</h1><p>已更新 {len(reports)} 期，按日期回看游戏精选和试玩记录。</p>
     </header>
-    {recent_issues(reports, "")}
-    {history}'''
+    <nav class="months" aria-label="月份跳转">{links}</nav>
+    {"".join(sections)}'''
     return page(f"日报归档 · {SITE_NAME}", "按月浏览 Vibe Coding 游戏精选日报。", "../", "archive", body)
 
 
-def daily_report(report: dict, reports: list[dict]) -> str:
-    date = escape(report["date"])
+def daily_report(report, reports, picks):
+    day = report["date"]
+    index = reports.index(report)
+    previous = f'<a href="../{reports[index+1]["date"]}/index.html">{icon("back")} 上一期</a>' if index+1 < len(reports) else '<span></span>'
+    following = f'<a href="../{reports[index-1]["date"]}/index.html">下一期 {icon("back")}</a>' if index else '<span></span>'
+    content = report["content"]
+    # Keep the captured prose and tables intact. Illustrate only the standalone pick cards.
+    for g in picks:
+        href = f'<a href="{escape(g["play"])}"'
+        if not g["play"] or not cover(g) or href not in content:
+            continue
+        start = content.index(href)
+        article = content.rfind("<article>", 0, start)
+        if article >= 0 and start - article < 80 and "</" not in content[article:start]:
+            at = article + len("<article>")
+            content = content[:at] + cover(g) + content[at:]
+    pager = f'<nav class="pager" aria-label="切换日报">{previous}<a href="../index.html">{icon("news")}全部日期</a>{following}</nav>'
     body = f'''
-    <header class="page-heading report-heading">
-      <h1><time datetime="{date}">{date}</time> 游戏精选</h1>
-      <p>A 组 · 开源 {report['a']} 款 <span aria-hidden="true">/</span> B 组 · 未找到源码 {report['b']} 款</p>
+    <header class="banner"><span>VOL. {len(reports)-index:03}　/　<time datetime="{day}">{day}</time></span>
+      <h1>游戏精选日报</h1><p>A 组 · 开源 {report["a"]} 款　 /　 B 组 · 未找到源码 {report["b"]} 款</p>
     </header>
-    {recent_issues(reports, "../", date)}
-    <article class="report-content" aria-label="日报正文">{report['content']}</article>'''
-    title = f"{report['date']} 游戏精选日报"
+    {pager}
+    <article class="report-content" aria-label="日报正文">{content}</article>
+    {pager}'''
+    title = f"{day} 游戏精选日报"
     return page(f"{title} · {SITE_NAME}", title, "../../", "report", body)
 
 
-def render_site(games: list[dict], reports: list[dict]) -> dict[str, str]:
+def render_site(games, reports):
     games = sorted(games, key=lambda game: game.get("date", ""), reverse=True)
     reports = sorted(reports, key=lambda report: report["date"], reverse=True)
     pages = {"index.html": home(games, reports), "daily/index.html": archive(reports)}
+    dated = defaultdict(list)
+    for g in games:
+        dated[g["date"]].append(g)
     for report in reports:
-        pages[f"daily/{report['date']}/index.html"] = daily_report(report, reports)
+        pages[f"daily/{report['date']}/index.html"] = daily_report(report, reports, dated[report["date"]])
     return pages

@@ -4,7 +4,7 @@ import argparse
 from datetime import date
 from hashlib import sha256
 from html.parser import HTMLParser
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import os
 import posixpath
 import re
@@ -16,12 +16,18 @@ from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
 
 sys.dont_write_bytecode = True
-from archive import read_archive
+from archive import public_url, read_archive
 from render import render_site
 
 ROOT = Path(__file__).resolve().parents[1]
 REMOTE = "https://github.com/H-Bole/vibe-coding-games.git"
 PAGES = "https://h-bole.github.io/vibe-coding-games/"
+ASSETS = ("style.css", "search.js", "icon.svg")
+SITE_SOURCE = (
+    "scripts/archive.py", "site/covers.json", "scripts/catalog.py", "scripts/render.py", "scripts/publish.py",
+    *("site/" + name for name in ASSETS),
+)
+CSS_URL = re.compile(r"""url\(\s*["']?([^"')\s]+)["']?\s*\)""", re.IGNORECASE)
 PRIVATE_TEXT = re.compile(
     r"(?i)(?<![\w:/])[a-z]:[\\/]|file://|codex://|\blocalhost\b|"
     r"127\.0\.0\.1|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|"
@@ -42,10 +48,20 @@ class PageLinks(HTMLParser):
                 raise ValueError(f"公开页面出现不支持的属性：{key}")
             if value and key in {"href", "src"}:
                 self.links.append((tag, key, value))
+            if value and key == "style":
+                self.links.extend((tag, key, url) for url in CSS_URL.findall(value))
 
 
 def daily_path(day):
     return f"daily/{day}/index.html"
+
+
+def source_path(name):
+    path = ROOT / name
+    if (not path.is_file() or path.is_symlink()
+            or path.parent.is_symlink() or path.parent.is_junction()):
+        raise ValueError(f"站点源文件缺失或指向其他路径：{name}")
+    return path
 
 
 def site_files(games, reports):
@@ -53,10 +69,11 @@ def site_files(games, reports):
         name: re.sub(r"(?m)^[ \t]+$", "", html).encode("utf-8")
         for name, html in render_site(games, reports).items()
     }
-    for name in ("style.css", "search.js"):
-        files["assets/" + name] = (ROOT / "site" / name).read_bytes()
+    for name in ASSETS:
+        files["assets/" + name] = source_path("site/" + name).read_bytes()
     files[".nojekyll"] = b""
-    expected = {"index.html", "daily/index.html", ".nojekyll", "assets/style.css", "assets/search.js"}
+    expected = {"index.html", "daily/index.html", ".nojekyll"}
+    expected.update("assets/" + name for name in ASSETS)
     expected.update(daily_path(report["date"]) for report in reports)
     if set(files) != expected:
         raise ValueError("生成的页面与日报日期不一致")
@@ -64,14 +81,20 @@ def site_files(games, reports):
         text = contents.decode("utf-8")
         if PRIVATE_TEXT.search(text):
             raise ValueError(f"公开文件中有本机路径或非公开内容：{name}")
-        if not name.endswith(".html"):
+        if name.endswith(".css"):
+            links = [("css", "url", url) for url in CSS_URL.findall(text)]
+        elif name.endswith((".html", ".svg")):
+            parser = PageLinks()
+            parser.feed(text)
+            parser.close()
+            links = parser.links
+        else:
             continue
-        parser = PageLinks()
-        parser.feed(text)
-        parser.close()
-        for tag, key, value in parser.links:
+        for tag, key, value in links:
             url = urlsplit(value)
             if url.scheme or url.netloc:
+                if tag == "img" and key == "src" and public_url(value):
+                    continue
                 if (tag != "a" or key != "href" or url.scheme not in {"http", "https"}
                         or not url.hostname or url.username is not None):
                     raise ValueError(f"不允许的链接：{name} ({tag})")
@@ -118,7 +141,7 @@ def git(*args):
     ).rstrip("\r\n")
 
 
-def check_checkout(files):
+def check_checkout(files, include_site_source=False):
     if git("branch", "--show-current") != "main":
         raise ValueError("发布必须在 main 分支执行")
     # 校验配置值，不使用可能被 Git 重写的远端地址。
@@ -126,10 +149,15 @@ def check_checkout(files):
         raise ValueError("origin 不是预期的游戏合集仓库")
     if git_has_pushurl():
         raise ValueError("origin 另有 pushurl，需先确认发布地址")
+    if include_site_source:
+        for name in SITE_SOURCE:
+            source_path(name)
     for change in git("status", "--porcelain=v1", "-z", "--untracked-files=all").split("\0"):
         if not change:
             continue
         name = change[3:]
+        if include_site_source and name in SITE_SOURCE and change[:2] in {"??", " M", "M ", "MM", "A ", "AM"}:
+            continue
         relative = name.removeprefix("docs/")
         path = ROOT / name
         if (not name.startswith("docs/") or relative not in files
@@ -154,9 +182,14 @@ def git_has_pushurl():
     ).returncode == 0
 
 
-def push(day):
-    git("add", "--", "docs")
-    if git("diff", "--cached", "--name-only"):
+def push(day, files, include_site_source=False):
+    sources = SITE_SOURCE if include_site_source else ()
+    git("add", "--", "docs", *sources)
+    allowed = {"docs/" + name for name in files} | set(sources)
+    staged = git("diff", "--cached", "--no-renames", "--name-only", "-z")
+    if any(path and path not in allowed for path in staged.split("\0")):
+        raise ValueError("暂存区含有本次发布范围以外的修改")
+    if staged:
         git("commit", "-m", f"更新游戏合集与日报 {day}")
     git("push", "origin", "HEAD:refs/heads/main")
 
@@ -182,11 +215,14 @@ def verify_live(files, day):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--archive", type=Path, required=True, help="本地日报及 history.json 的目录")
     parser.add_argument("--date", type=date.fromisoformat, help="必须存在的日报日期")
     parser.add_argument("--publish", action="store_true", help="将生成的网页提交并推送到已配置的站点")
+    parser.add_argument("--include-site-source", action="store_true", help="本次发布同时提交白名单内的生成器和站点资源")
     args = parser.parse_args()
+    if args.include_site_source and not args.publish:
+        parser.error("--include-site-source 仅可与 --publish 一起使用")
     games, reports = read_archive(args.archive)
     if not reports:
         raise ValueError("档案里没有可发布的日报")
@@ -195,11 +231,11 @@ def main():
         raise ValueError(f"{day} 的日报缺失")
     files = site_files(games, reports)
     if args.publish:
-        check_checkout(files)
+        check_checkout(files, args.include_site_source)
     changed = write_docs(files)
     print(f"已生成 {len(games)} 款合集、{len(reports)} 期日报，更新 {changed} 个文件")
     if args.publish:
-        push(day)
+        push(day, files, args.include_site_source)
         verify_live(files, day)
 
 

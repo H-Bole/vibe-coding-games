@@ -1,40 +1,53 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2026-11-22 游戏精选日报">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>2026-11-22 游戏精选日报 · Vibe Coding 游戏合集</title>
-  <link rel="stylesheet" href="../../assets/style.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2026-11-22 游戏精选日报">
+<meta name="theme-color" content="#fffbee">
+<title>2026-11-22 游戏精选日报 · Vibe Arcade · Vibe Coding 游戏合集</title>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/style.css?v=2">
+<script src="../../assets/search.js?v=2" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Vibe Coding</a>
-      <nav class="primary-nav" aria-label="主导航">
-        <a href="../../index.html">游戏合集</a>
-        <a href="../../daily/index.html" aria-current="location">日报归档</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="shell">
-
-    <header class="page-heading report-heading">
-      <h1><time datetime="2026-11-22">2026-11-22</time> 游戏精选</h1>
-      <p>A 组 · 开源 3 款 <span aria-hidden="true">/</span> B 组 · 未找到源码 0 款</p>
-    </header>
-    <nav class="recent-issues" aria-label="最近七期日报">
-      <span>最近七期</span>
-      <div class="issue-tabs"><a href="../2026-12-29/index.html"><time datetime="2026-12-29">2026-12-29</time></a><a href="../2026-12-28/index.html"><time datetime="2026-12-28">2026-12-28</time></a><a href="../2026-12-27/index.html"><time datetime="2026-12-27">2026-12-27</time></a><a href="../2026-12-26/index.html"><time datetime="2026-12-26">2026-12-26</time></a><a href="../2026-12-25/index.html"><time datetime="2026-12-25">2026-12-25</time></a><a href="../2026-12-24/index.html"><time datetime="2026-12-24">2026-12-24</time></a><a href="../2026-12-23/index.html"><time datetime="2026-12-23">2026-12-23</time></a><a class="all-issues" href="../index.html">全部日期</a></div>
+<body class="report" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6ZM6 11h4M8 9v4m7-1h.1m2.5-2h.1"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h16v14q0 2-2 2H4q-2 0-2-2V8h3m0-4v14q0 2-1 2M9 8h4v4H9zm7 0h2m-2 4h2m-9 4h9"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.4C-1 6.7 6.3 0 12 6.6 17.7 0 25 6.7 20.5 12.4Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10.5a6.8 6.8 0 1 0-13.6 0 6.8 6.8 0 0 0 13.6 0M16 16l5 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 7h.4M16.7 7h.4m-5.3 5h.4M7 17h.4m9.3 0h.4"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 4h18v5H3zm2 5v11h14V9m-9 4h4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol></svg>
+<a class="skip" href="#main-content">跳到主要内容</a>
+<header class="masthead">
+  <div class="shell topbar">
+    <a class="brand" href="../../index.html"><img width="46" height="36" src="../../assets/icon.svg" alt="">Vibe Arcade</a>
+    <nav aria-label="主导航">
+      <a id="hall" href="../../index.html"><svg class="icon i-pad" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pad"/></svg>游戏大厅</a>
+      <a href="../../daily/index.html" aria-current="page"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>日报归档</a>
+      <a id="saved" href="../../index.html#favorites" data-js><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg>我的收藏<span id="saved-count"></span></a>
+      <details class="sites">
+        <summary><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg>更多游戏站<svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></summary>
+        <div>
+          <a class="" href="https://agentplugins.pro/ai-games/claude-opus-5-6/" target="_blank" rel="noopener noreferrer">Awesome Claude Opus 5.6 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://agentplugins.pro/ai-games/gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Awesome GPT-6.3 Astra <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://vibefin.github.io/awesome-opus-5.5-games/" target="_blank" rel="noopener noreferrer">Awesome Opus 5.5 Games <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://momozi1996.github.io/ai-games/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 中文游戏厅 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
     </nav>
+    <div class="tools" data-js>
+      <label class="search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="game-search" type="search" aria-label="搜索游戏、玩法或模型" placeholder="搜索游戏、玩法、模型" autocomplete="off"><kbd>/</kbd></label>
+      <button id="theme" aria-label="切换深色模式" title="切换主题"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="shell" id="main-content">
+    <header class="banner"><span>VOL. 020　/　<time datetime="2026-11-22">2026-11-22</time></span>
+      <h1>游戏精选日报</h1><p>A 组 · 开源 3 款　 /　 B 组 · 未找到源码 0 款</p>
+    </header>
+    <nav class="pager" aria-label="切换日报"><a href="../2026-11-21/index.html"><svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg> 上一期</a><a href="../index.html"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>全部日期</a><a href="../2026-11-23/index.html">下一期 <svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></a></nav>
     <article class="report-content" aria-label="日报正文"><section class="section"><div class="section-head"><div><h2>先试这 3 款</h2><p>先滑一段雪，再来一场海边竞速或一盘战棋。</p></div></div><div class="cards"><article class="card"><div class="num">01 / 推荐先试</div><h3><a href="https://huisky.xyz/cold-smoke/play" target="_blank" rel="noopener noreferrer">雪迹 · Cold Smoke</a></h3><p>中文滑雪与每日同山计时，适合先放松地试一段。</p></article><article class="card"><div class="num">02 / 推荐先试</div><h3><a href="https://thingsbyfilip.github.io/clanker-racing/" target="_blank" rel="noopener noreferrer">Clanker Racing</a></h3><p>复古越野跑圈与赛道解锁，上手快，有明确比赛目标。</p></article><article class="card"><div class="num">03 / 推荐先试</div><h3><a href="https://dsh-game-store.com/games/tidemark/play/" target="_blank" rel="noopener noreferrer">潮汐战线 · Tidemark</a></h3><p>中文回合制战棋，适合想安排兵种、慢慢思考的人。</p></article></div><div class="notice"><strong>本期未凑满：</strong>A 组缺 7 款，B 组缺 10 款。候选中有公开可读源码但授权未明的作品，故不计入任一主名单。</div></section>
 <section class="section"><div class="section-head"><div><h2>A 组 · 公开开源与在线试玩</h2><p>3 款；核对游戏源码、运行说明与明确许可证。</p></div></div><div class="tablebox"><table aria-label="A组开源游戏"><thead><tr><th scope="col">游戏 / 试玩</th><th scope="col">玩法与亮点</th><th scope="col">开发模型</th><th scope="col">源码与许可</th><th scope="col">评价依据</th><th scope="col">试玩及门槛</th></tr></thead><tbody><tr><td data-label="游戏 / 试玩"><a href="https://huisky.xyz/cold-smoke/play" target="_blank" rel="noopener noreferrer">雪迹 · Cold Smoke</a><span class="sub">开源游戏</span></td><td data-label="玩法与亮点">在不断变化的雪山中滑行、转弯和蓄力跳跃；「今日之山」可挑战连续滑完前三段并记录用时。</td><td data-label="开发模型">作者说明主要用 Claude Fable 5.2，根据试玩反馈反复修改游戏代码。<br><a href="https://github.com/huiskylabs/cold-smoke#english" target="_blank" rel="noopener noreferrer">模型证据 ↗</a></td><td data-label="源码与许可"><a href="https://github.com/huiskylabs/cold-smoke" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a> · <a href="https://github.com/huiskylabs/cold-smoke/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可 ↗</a><br>游戏源码在 src，附构建及本地运行说明；代码 MIT，xhs/fonts 字体另按 SIL OFL。</td><td data-label="评价依据">未找到可靠赛事成绩或足够的玩家趣味评分。</td><td data-label="试玩及门槛">免费、无登录；本次进入自由滑并输入方向，画面显示速度 6 km/h，未完成挑战。作者提供手机横屏拖动或倾斜操作；未测真机。</td></tr><tr><td data-label="游戏 / 试玩"><a href="https://thingsbyfilip.github.io/clanker-racing/" target="_blank" rel="noopener noreferrer">Clanker Racing</a><span class="sub">开源游戏</span></td><td data-label="玩法与亮点">复古越野赛车：与五名对手在沙滩、火山等赛道竞速，经过检查点跑圈；前三名可逐步解锁赛道。</td><td data-label="开发模型">作者在仓库及开发记录中明确将游戏代码归于 Claude Opus 5.5。<br><a href="https://github.com/thingsbyfilip/clanker-racing#credits" target="_blank" rel="noopener noreferrer">模型证据 ↗</a></td><td data-label="源码与许可"><a href="https://github.com/thingsbyfilip/clanker-racing" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a> · <a href="https://github.com/thingsbyfilip/clanker-racing/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可 ↗</a><br>index.html 与 js 目录包含游戏实现和运行说明；代码 MIT，附带字体为 SIL OFL。</td><td data-label="评价依据">未找到可靠赛事成绩或足够的玩家趣味评分。</td><td data-label="试玩及门槛">免费、无登录；本次进入 Coconut Beach 首圈，加速后显示 104 km/h，未跑完一圈。作者表示手机虽可运行但体验较弱，建议电脑。</td></tr><tr><td data-label="游戏 / 试玩"><a href="https://dsh-game-store.com/games/tidemark/play/" target="_blank" rel="noopener noreferrer">潮汐战线 · Tidemark</a><span class="sub">开源游戏</span></td><td data-label="玩法与亮点">回合制战棋：占领城市、生产兵种并推进敌方总部；有战役与同机对局，策略深度比一般休闲游戏高。</td><td data-label="开发模型">Claude Opus 5.5 共同署名的提交修改了游戏规则与战役关卡；只能据此确认这些部分的参与。<br><a href="https://github.com/CocoSgt/dsh-game-tidemark/commit/e53b3aa7cc54cd438bb95b36daf22b0c84c50494" target="_blank" rel="noopener noreferrer">模型证据 ↗</a></td><td data-label="源码与许可"><a href="https://github.com/CocoSgt/dsh-game-tidemark" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a> · <a href="https://github.com/CocoSgt/dsh-game-tidemark/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">MIT 许可 ↗</a><br>game 目录含完整 HTML/JS 游戏及本地运行说明；代码、地图与美术为 MIT，游戏字体另按 SIL OFL。</td><td data-label="评价依据">未找到可靠赛事成绩或足够的玩家趣味评分。</td><td data-label="试玩及门槛">免费、无登录；本次打开中文标题并进入主菜单，尚未开始战役或完成对局。作者提供触屏、键鼠及手柄操作；未测真机。</td></tr></tbody></table></div></section>
 <section class="section"><div class="section-head"><div><h2>B 组 · 未找到公开源码</h2><p>0 款；本期未找到同时满足模型、试玩和源码核对条件的新作品。</p></div></div><div class="tablebox"><table aria-label="B组未找到公开源码游戏"><thead><tr><th scope="col">游戏 / 试玩</th><th scope="col">玩法与亮点</th><th scope="col">开发模型</th><th scope="col">源码与许可</th><th scope="col">评价依据</th><th scope="col">试玩及门槛</th></tr></thead><tbody><tr><td colspan="6" data-label="游戏 / 试玩">暂无符合条件的新作品；不以源码许可不明或玩法循环未核实的作品凑数。</td></tr></tbody></table></div></section>
 <section class="section"><div class="section-head"><div><h2>待核验与排除线索</h2><p>不计入 A / B；源码可见不等于已获开源许可。</p></div></div><div class="leadgrid"><article class="lead"><strong><a href="https://aifootman.itch.io/redcapes" target="_blank" rel="noopener noreferrer">Redcapes</a></strong><p>类 Lemmings 的火把引路解谜。试玩包含可读的游戏玩法代码，许可未查清；AI Browser Game Jam 5 的 Fun 第 6，赛事共 312 件作品、13 人评分。 <a href="https://html-classic.itch.zone/html/19876068/index.html?v=1792419369" target="_blank" rel="noopener noreferrer">证据 / 源码 ↗</a> <a href="https://itch.io/jam/ai-jam-5/rate/5176289" target="_blank" rel="noopener noreferrer">官方成绩 ↗</a></p></article><article class="lead"><strong><a href="https://clovrrstudios.itch.io/torchbearer" target="_blank" rel="noopener noreferrer">Torchbearer</a></strong><p>火把照明与平台解谜；试玩包含可读游戏代码，许可未查清。AI Browser Game Jam 5 的 Fun 并列第 9，赛事共 312 件作品、7 人评分。 <a href="https://html-classic.itch.zone/html/19826787/js/play.js" target="_blank" rel="noopener noreferrer">证据 / 源码 ↗</a> <a href="https://itch.io/jam/ai-jam-5/rate/5175862" target="_blank" rel="noopener noreferrer">官方成绩 ↗</a></p></article><article class="lead"><strong><a href="https://mtmogul.com/" target="_blank" rel="noopener noreferrer">Mountain Mogul</a></strong><p>滑雪场经营模拟。完整源码公开，但作者明确保留所有权利并不授权复制或再分发，不能作为开源作品。 <a href="https://github.com/phildbs/mountain-mogul#copyright" target="_blank" rel="noopener noreferrer">证据 / 源码 ↗</a></p></article><article class="lead"><strong><a href="https://robinduckett.github.io/boo-mas/" target="_blank" rel="noopener noreferrer">Boo-mas</a></strong><p>小幽灵拖着灯串绕星球、点亮建筑并收集礼物；公开游戏代码，未找到游戏本身的许可证；依赖许可证不能替代项目许可。 <a href="https://github.com/robinduckett/boo-mas" target="_blank" rel="noopener noreferrer">证据 / 源码 ↗</a></p></article><article class="lead"><strong><a href="https://thestringtheories.github.io/Santa-Game/" target="_blank" rel="noopener noreferrer">Santa Express: Chimney Panic!</a></strong><p>驾驶雪橇限时投递礼物；公开游戏代码，未找到游戏本身的开源许可证。 <a href="https://github.com/thestringtheories/Santa-Game" target="_blank" rel="noopener noreferrer">证据 / 源码 ↗</a></p></article><article class="lead"><strong><a href="https://basemazab.github.io/tuktuk/" target="_blank" rel="noopener noreferrer">Tuk-tuk</a></strong><p>埃及街头载客游戏；仓库的 THREE-LICENSE.txt 仅覆盖依赖，游戏本身的许可未查清。 <a href="https://github.com/basemazab/tuktuk" target="_blank" rel="noopener noreferrer">证据 / 源码 ↗</a></p></article><article class="lead"><strong><a href="https://maze.bbbit.cc/" target="_blank" rel="noopener noreferrer">Liquid Labyrinth</a></strong><p>液体与重力迷宫，仓库公开代码但未找到项目自身许可证。 <a href="https://github.com/tuki0918/maze-exit" target="_blank" rel="noopener noreferrer">证据 / 源码 ↗</a></p></article><article class="lead"><strong><a href="https://brewgazer.itch.io/hype-game-jam-demo" target="_blank" rel="noopener noreferrer">Hype! Game Jam Demo</a></strong><p>滑板与建场演示；作者披露 Claude Opus 5.5，试玩包内脚本为编译形式；完整玩法循环尚待实玩核实。 <a href="https://itch.io/jam/ai-jam-5/rate/5264552" target="_blank" rel="noopener noreferrer">证据 / 源码 ↗</a></p></article></div></section>
 <footer class="foot"><p><strong>检索范围：</strong>读取历史档案、19 份旧日报和早期汇总；按名称、别名、试玩及仓库地址去重。查阅 GitHub、itch.io 作者页与 AI Browser Game Jam 5 官方成绩、公开搜索及试玩包。</p><p><strong>验证边界：</strong>3 个主名单试玩入口、仓库和许可证链接本次联网返回 HTTP 200；仅《雪迹》和 Clanker Racing 进行了短操作，《潮汐战线》进入菜单。未完成完整对局或挑战；未测真实手机、跨浏览器。比赛数字为官方所列赛事报名作品数，具体作品的评分人数单列。</p><p>日报日期按本次运行开始时的北京时间确定。模型证据和许可证链接均指向作者或赛事公开来源。</p></footer></article>
-  </main>
+    <nav class="pager" aria-label="切换日报"><a href="../2026-11-21/index.html"><svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg> 上一期</a><a href="../index.html"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>全部日期</a><a href="../2026-11-23/index.html">下一期 <svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></a></nav></main>
+<footer class="shell bottom"><span>Vibe Arcade　/　Vibe Coding 游戏合集</span><a href="#top">回到顶部 <svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></footer>
+<p role="status" id="toast" hidden></p>
 </body>
 </html>

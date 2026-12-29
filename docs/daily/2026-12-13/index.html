@@ -1,36 +1,49 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2026-12-13 游戏精选日报">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>2026-12-13 游戏精选日报 · Vibe Coding 游戏合集</title>
-  <link rel="stylesheet" href="../../assets/style.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2026-12-13 游戏精选日报">
+<meta name="theme-color" content="#fffbee">
+<title>2026-12-13 游戏精选日报 · Vibe Arcade · Vibe Coding 游戏合集</title>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/style.css?v=2">
+<script src="../../assets/search.js?v=2" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Vibe Coding</a>
-      <nav class="primary-nav" aria-label="主导航">
-        <a href="../../index.html">游戏合集</a>
-        <a href="../../daily/index.html" aria-current="location">日报归档</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="shell">
-
-    <header class="page-heading report-heading">
-      <h1><time datetime="2026-12-13">2026-12-13</time> 游戏精选</h1>
-      <p>A 组 · 开源 1 款 <span aria-hidden="true">/</span> B 组 · 未找到源码 4 款</p>
-    </header>
-    <nav class="recent-issues" aria-label="最近七期日报">
-      <span>最近七期</span>
-      <div class="issue-tabs"><a href="../2026-12-29/index.html"><time datetime="2026-12-29">2026-12-29</time></a><a href="../2026-12-28/index.html"><time datetime="2026-12-28">2026-12-28</time></a><a href="../2026-12-27/index.html"><time datetime="2026-12-27">2026-12-27</time></a><a href="../2026-12-26/index.html"><time datetime="2026-12-26">2026-12-26</time></a><a href="../2026-12-25/index.html"><time datetime="2026-12-25">2026-12-25</time></a><a href="../2026-12-24/index.html"><time datetime="2026-12-24">2026-12-24</time></a><a href="../2026-12-23/index.html"><time datetime="2026-12-23">2026-12-23</time></a><a class="all-issues" href="../index.html">全部日期</a></div>
+<body class="report" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pad" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6ZM6 11h4M8 9v4m7-1h.1m2.5-2h.1"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h16v14q0 2-2 2H4q-2 0-2-2V8h3m0-4v14q0 2-1 2M9 8h4v4H9zm7 0h2m-2 4h2m-9 4h9"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.4C-1 6.7 6.3 0 12 6.6 17.7 0 25 6.7 20.5 12.4Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10.5a6.8 6.8 0 1 0-13.6 0 6.8 6.8 0 0 0 13.6 0M16 16l5 5"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 7h.4M16.7 7h.4m-5.3 5h.4M7 17h.4m9.3 0h.4"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3 4h18v5H3zm2 5v11h14V9m-9 4h4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol></svg>
+<a class="skip" href="#main-content">跳到主要内容</a>
+<header class="masthead">
+  <div class="shell topbar">
+    <a class="brand" href="../../index.html"><img width="46" height="36" src="../../assets/icon.svg" alt="">Vibe Arcade</a>
+    <nav aria-label="主导航">
+      <a id="hall" href="../../index.html"><svg class="icon i-pad" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pad"/></svg>游戏大厅</a>
+      <a href="../../daily/index.html" aria-current="page"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>日报归档</a>
+      <a id="saved" href="../../index.html#favorites" data-js><svg class="icon i-heart" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg>我的收藏<span id="saved-count"></span></a>
+      <details class="sites">
+        <summary><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg>更多游戏站<svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></summary>
+        <div>
+          <a class="" href="https://agentplugins.pro/ai-games/claude-opus-5-6/" target="_blank" rel="noopener noreferrer">Awesome Claude Opus 5.6 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://agentplugins.pro/ai-games/gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Awesome GPT-6.3 Astra <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://vibefin.github.io/awesome-opus-5.5-games/" target="_blank" rel="noopener noreferrer">Awesome Opus 5.5 Games <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+          <a class="" href="https://momozi1996.github.io/ai-games/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra 中文游戏厅 <svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
     </nav>
+    <div class="tools" data-js>
+      <label class="search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="game-search" type="search" aria-label="搜索游戏、玩法或模型" placeholder="搜索游戏、玩法、模型" autocomplete="off"><kbd>/</kbd></label>
+      <button id="theme" aria-label="切换深色模式" title="切换主题"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-moon"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="shell" id="main-content">
+    <header class="banner"><span>VOL. 038　/　<time datetime="2026-12-13">2026-12-13</time></span>
+      <h1>游戏精选日报</h1><p>A 组 · 开源 1 款　 /　 B 组 · 未找到源码 4 款</p>
+    </header>
+    <nav class="pager" aria-label="切换日报"><a href="../2026-12-12/index.html"><svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg> 上一期</a><a href="../index.html"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>全部日期</a><a href="../2026-12-14/index.html">下一期 <svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></a></nav>
     <article class="report-content" aria-label="日报正文"><section class="section"><h2>最值得先试的 3 款</h2><div class="picks"><article class="pick"><div class="num">01</div><h3><a href="https://www.aigameshare.com/games/capy-springs" target="_blank" rel="noopener noreferrer">Capy Springs</a></h3><p>挖渠与水温结合，经营目标直观。</p></article><article class="pick"><div class="num">02</div><h3><a href="https://www.aigameshare.com/games/spotless" target="_blank" rel="noopener noreferrer">SPOTLESS — Cleaning Business Tycoon</a></h3><p>从亲自清洁到调度队伍，经营路线清晰。</p></article><article class="pick"><div class="num">03</div><h3><a href="https://www.aigameshare.com/games/pagoda-stack" target="_blank" rel="noopener noreferrer">Pagoda Stack</a></h3><p>单键叠塔，几秒就能开始一局。</p></article></div></section><section class="section"><h2>A 组 · 开源 + 在线试玩</h2><p class="intro">1 款 / 目标 10 款。代码许可与第三方素材许可分别说明。</p><div class="tablewrap"><table aria-label="A 组 · 开源 + 在线试玩"><thead><tr><th scope="col">游戏与试玩</th><th scope="col">玩法</th><th scope="col">开发模型与证据</th><th scope="col">源码与许可</th><th scope="col">评价与验证</th></tr></thead><tbody><tr><td data-label="游戏与试玩"><a href="https://eight-fronts.vercel.app/" target="_blank" rel="noopener noreferrer">Eight Fronts</a></td><td data-label="玩法">八关复古横版闯关与本地双人合作，穿插纵向攀登、基地房间和各关首领；偏射击动作。</td><td data-label="开发模型与证据"><a href="https://bubucn.com/en/ai-model-evals/eight-fronts" target="_blank" rel="noopener noreferrer">GPT-6-ASTRA</a><br><small>作者站称使用 GPT-6-ASTRA 制作，未注明模型贡献比例。</small></td><td data-label="源码与许可"><a href="https://github.com/mike007jd/eightfront-3d" target="_blank" rel="noopener noreferrer">游戏源码仓库</a> · <a href="https://github.com/mike007jd/eightfront-3d/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 许可证</a><br><small>项目含 src 游戏逻辑、关卡及构建说明；Three.js 另依 MIT，重新分发需保留 NOTICE。</small></td><td data-label="评价与验证">未找到可靠玩家评分或赛事成绩。免费免登录；仅桌面键鼠或手柄，触屏无战斗控件。实际短玩：进入首关，输入移动与射击后分数从 0 至 150；未通关。</td></tr></tbody></table></div></section><section class="section"><h2>B 组 · 在线试玩、未找到公开源码</h2><p class="intro">4 款 / 目标 10 款。未找到公开源码并不等于作者从未公开。</p><div class="tablewrap"><table aria-label="B 组 · 在线试玩、未找到公开源码"><thead><tr><th scope="col">游戏与试玩</th><th scope="col">玩法</th><th scope="col">开发模型与证据</th><th scope="col">源码与许可</th><th scope="col">评价与验证</th></tr></thead><tbody><tr><td data-label="游戏与试玩"><a href="https://www.aigameshare.com/games/capy-springs" target="_blank" rel="noopener noreferrer">Capy Springs</a></td><td data-label="玩法">温泉经营与水路解谜：凿渠引泉，让沿途降温后的水满足水豚等动物不同的水温偏好。</td><td data-label="开发模型与证据"><a href="https://www.aigameshare.com/games/capy-springs" target="_blank" rel="noopener noreferrer">Claude Fable 5 + Claude Code</a><br><small>平台作品页标注模型与工具；分类页说明模型由创作者发布时填写，未披露代码分工比例。 <a href="https://www.aigameshare.com/games/category/fable-5" target="_blank" rel="noopener noreferrer">模型标注说明</a></small></td><td data-label="源码与许可">未找到公开源码。<br><small>核对作者页与公开搜索；试玩部署脚本经抽查为混淆构建产物，不能据此断言源码从不存在。</small></td><td data-label="评价与验证">未找到可靠玩家评分或赛事成绩。免费，可免登录进入；平台提示未登录时进度不保存。实玩：挖出 3 格水道，金币从 200 降至 185；未验证接待完整循环。作者称支持触屏，未测真机。</td></tr><tr><td data-label="游戏与试玩"><a href="https://www.aigameshare.com/games/spotless" target="_blank" rel="noopener noreferrer">SPOTLESS — Cleaning Business Tycoon</a></td><td data-label="玩法">从自己打扫做起，接清洁单、调度队伍、购买车辆并逐步经营公司；含中文。</td><td data-label="开发模型与证据"><a href="https://www.aigameshare.com/games/spotless" target="_blank" rel="noopener noreferrer">Claude Fable 5 + Claude Code</a><br><small>平台作品页标注模型与工具；分类页说明模型由创作者发布时填写，未披露代码分工比例。 <a href="https://www.aigameshare.com/games/category/fable-5" target="_blank" rel="noopener noreferrer">模型标注说明</a></small></td><td data-label="源码与许可">未找到公开源码。<br><small>核对作者页与公开搜索；试玩部署脚本经抽查为混淆构建产物，不能据此断言源码从不存在。</small></td><td data-label="评价与验证">未找到可靠玩家评分或赛事成绩。免费，可免登录进入；平台提示未登录时进度不保存。实玩：新开公司并到咖啡馆，点击一处垃圾后清洁进度从 0% 升至 6%；未完成订单。作者称支持触屏，未测真机。</td></tr><tr><td data-label="游戏与试玩"><a href="https://www.aigameshare.com/games/pagoda-stack" target="_blank" rel="noopener noreferrer">Pagoda Stack</a></td><td data-label="玩法">单键叠塔：对准后落下移动楼层，超出部分会切掉，塔越高越考验稳定度。</td><td data-label="开发模型与证据"><a href="https://www.aigameshare.com/games/pagoda-stack" target="_blank" rel="noopener noreferrer">Claude Fable 5</a><br><small>平台作品页与分类页标注模型；分类页说明由创作者发布时填写，未披露代码分工比例。 <a href="https://www.aigameshare.com/games/category/fable-5" target="_blank" rel="noopener noreferrer">模型标注说明</a></small></td><td data-label="源码与许可">未找到公开源码。<br><small>核对作者页与公开搜索；试玩部署脚本经抽查为混淆构建产物，不能据此断言源码从不存在。</small></td><td data-label="评价与验证">未找到可靠玩家评分或赛事成绩。免费免登录；实玩一次叠放，0 层 0 分变为 1 层 10 分，未完成一局。作者称可单指操作，未测真机。</td></tr><tr><td data-label="游戏与试玩"><a href="https://www.aigameshare.com/games/perfect-pour" target="_blank" rel="noopener noreferrer">Perfect Pour</a></td><td data-label="玩法">单键倒茶：按住倒入、松开停止，让移动杯子的液面尽量落在目标区间。</td><td data-label="开发模型与证据"><a href="https://www.aigameshare.com/games/perfect-pour" target="_blank" rel="noopener noreferrer">Claude Fable 5</a><br><small>作品平台页标注模型；分类页说明由创作者发布时填写，未披露代码分工比例。 <a href="https://www.aigameshare.com/games/category/fable-5" target="_blank" rel="noopener noreferrer">模型标注说明</a></small></td><td data-label="源码与许可">未找到公开源码。<br><small>核对作者页与公开搜索；试玩部署脚本经抽查为混淆构建产物，不能据此断言源码从不存在。</small></td><td data-label="评价与验证">未找到可靠玩家评分或赛事成绩。免费免登录；实玩按住倒茶后液面显示 11%，未完成一杯或验证计分。作者称可触屏，未测真机。</td></tr></tbody></table></div></section><section class="section note"><h2>待核验线索</h2><ul><li><a href="https://agilancer.github.io/jwj/" target="_blank" rel="noopener noreferrer">Jump World: Jamie</a>：公开仓库含游戏代码，但未找到项目许可证；作者披露 Fable 5.2 为主，后期少量 Opus 5.5。 <a href="https://github.com/Agilancer/jwj" target="_blank" rel="noopener noreferrer">详情</a></li><li><a href="https://coeurnix.itch.io/hollywoodland" target="_blank" rel="noopener noreferrer">Hollywoodland: The MMORPG</a>：独立仓库与 MIT 许可已核对；本次启动时提示浏览器没有可用 WebGPU，未能验证实际在线运行。模拟玩家题材偏 RPG，需支持的设备复核。 <a href="https://github.com/coeurnix/hollywoodland" target="_blank" rel="noopener noreferrer">详情</a></li><li><a href="https://rombotnik.itch.io/light-x-dungeon" target="_blank" rel="noopener noreferrer">Light x Dungeon</a>：Opus 5.5 主要用于编程；试玩包有可辨识项目逻辑，完整源码及项目许可未核清。本次加载至四人组队 0/4，未进入战斗。 <a href="https://itch.io/jam/ai-jam-5/rate/5239320" target="_blank" rel="noopener noreferrer">详情</a></li><li><a href="https://sparepower.itch.io/it-remembers" target="_blank" rel="noopener noreferrer">It Remembers</a>：试玩包含可读的分文件项目逻辑，但未找到项目自身许可；不可将第三方引擎许可当作游戏许可。 <a href="https://itch.io/jam/ai-jam-5/rate/5178374" target="_blank" rel="noopener noreferrer">详情</a></li><li><a href="https://todd-dillerson.itch.io/firestarter-let-it-burn" target="_blank" rel="noopener noreferrer">FIRESTARTER - LET IT BURN</a>：试玩包可辨识部分火势业务逻辑，项目许可不明；仅进入游戏画面，未确认点燃目标。 <a href="https://itch.io/jam/ai-jam-5/rate/5199256" target="_blank" rel="noopener noreferrer">详情</a></li></ul></section><footer class="footer"><h2>检索范围与限制</h2><p>检索已结束的 AI Browser Game Jam 5、itch.io 作者页、GitHub、作者站、AIGameShare 和公开网页；与既有日报及档案按名称、别名、试玩地址、仓库去重。A 缺 9 款、B 缺 6 款：部分候选许可不明、模型贡献未明或本次设备无法启动。未为凑数放宽门槛。</p><p>平台模型信息依创作者发布标注，不代表独立核验全部开发过程；平台播放量和点赞不是趣味评分。网页可访问不等于完整通关。本次未验证手机真机、跨浏览器或游戏长期稳定性；试玩记录仅代表所述操作。</p></footer></article>
-  </main>
+    <nav class="pager" aria-label="切换日报"><a href="../2026-12-12/index.html"><svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg> 上一期</a><a href="../index.html"><svg class="icon i-news" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-news"/></svg>全部日期</a><a href="../2026-12-14/index.html">下一期 <svg class="icon i-back" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></a></nav></main>
+<footer class="shell bottom"><span>Vibe Arcade　/　Vibe Coding 游戏合集</span><a href="#top">回到顶部 <svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></footer>
+<p role="status" id="toast" hidden></p>
 </body>
 </html>
